@@ -31,18 +31,34 @@ const clearAuthenticationOnUnauthorized = (path: string): void => {
     return;
   }
 
+  const pathname = path.split("?", 1)[0];
   const auth = useAuthStore.getState();
+
+  if (pathname === "/companies/me") {
+    const isAccountantContext =
+      typeof window !== "undefined" &&
+      window.location.pathname.startsWith("/accountant");
+
+    if (isAccountantContext && auth.accountant) {
+      auth.logoutAccountant();
+    } else if (auth.companyAdmin) {
+      auth.logoutCompanyAdmin();
+    } else if (auth.accountant) {
+      auth.logoutAccountant();
+    }
+    return;
+  }
 
   if (path.startsWith("/admin") || path.startsWith("/companies")) {
     auth.logoutSuperAdmin();
   } else if (path.startsWith("/company-admin")) {
     auth.logoutCompanyAdmin();
   } else if (
-    path === "/accountant/invitations" ||
-    path === "/accountant/my-company" ||
-    path === "/accountant/invitation" ||
-    /^\/accountant\/[a-f\d]{24}\/resend$/i.test(path) ||
-    /^\/accountant\/invitation\/[a-f\d]{24}$/i.test(path)
+    pathname === "/accountant/invitations" ||
+    pathname === "/accountant/my-company" ||
+    pathname === "/accountant/invitation" ||
+    /^\/accountant\/[a-f\d]{24}\/resend$/i.test(pathname) ||
+    /^\/accountant\/invitation\/[a-f\d]{24}$/i.test(pathname)
   ) {
     auth.logoutCompanyAdmin();
   } else if (path.startsWith("/accountant")) {

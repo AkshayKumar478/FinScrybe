@@ -12,8 +12,19 @@ export type SuperAdminAuthResponse = {
   };
 };
 
+export interface SuperAdminProfile {
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  profilePhoto?: string;
+  lastLogin?: string | Date | null;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+}
+
 export type CurrentSuperAdminResponse = {
-  user: SuperAdminAuthResponse["user"];
+  user: SuperAdminProfile;
 };
 
 export const adminApi = {
@@ -33,5 +44,4 @@ export const adminApi = {
   getCurrentSuperAdmin() {
     return request<CurrentSuperAdminResponse>("/admin/me");
   },
-
 };

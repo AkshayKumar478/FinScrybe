@@ -1,5 +1,6 @@
 import { request } from "./apiClient";
 import type { CompanyAdminRole } from "../constants/actorEnums";
+import type { CurrentCompanyAdminResponse } from "../types/company.types";
 
 export interface CompanyAdminUser {
   id: string;
@@ -25,5 +26,9 @@ export const companyAdminApi = {
     return request<{ message: string }>("/company-admin/logout", {
       method: "POST",
     });
+  },
+
+  getProfile() {
+    return request<CurrentCompanyAdminResponse>("/company-admin/me");
   },
 };

@@ -54,6 +54,22 @@ export interface AcceptInvitationPayload {
   phoneNumber: string;
 }
 
+export interface CurrentAccountantProfile {
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  department: string;
+  profilePhoto?: string;
+  lastLogin?: string | Date | null;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+}
+
+export interface CurrentAccountantResponse {
+  user: CurrentAccountantProfile;
+}
+
 export interface AccountantLoginPayload {
   email: string;
   password: string;

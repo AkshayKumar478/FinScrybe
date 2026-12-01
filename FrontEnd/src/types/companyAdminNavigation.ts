@@ -10,7 +10,8 @@ export type CompanyAdminNavItemId =
   | "ai-insights"
   | "claims"
   | "subscription"
-  | "settings";
+  | "settings"
+  | "profile";
 
 export interface NavItemConfig {
   id: CompanyAdminNavItemId;

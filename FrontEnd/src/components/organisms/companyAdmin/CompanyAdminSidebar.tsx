@@ -10,6 +10,7 @@ import {
   Tag,
   LogOut,
   Settings,
+  UserCircle2,
   X,
 } from "lucide-react";
 import type { CompanyAdminNavItemId, NavItemConfig } from "../../../types/companyAdminNavigation";
@@ -27,6 +28,7 @@ const MAIN_NAV_ITEMS: NavItemConfig[] = [
 
 const BOTTOM_NAV_ITEMS: NavItemConfig[] = [
   { id: "subscription", label: "Subscription", icon: Tag },
+  { id: "profile", label: "Profile", icon: UserCircle2 },
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
@@ -139,6 +141,29 @@ export function CompanyAdminSidebar({
         </button>
 
         
+        {(() => {
+          const profileItem = BOTTOM_NAV_ITEMS.find((i) => i.id === "profile")!;
+          const Icon = profileItem.icon;
+          const isActive = activeItem === profileItem.id;
+          return (
+            <button
+              type="button"
+              onClick={() => {
+                onSelect(profileItem.id);
+                onCloseMobile();
+              }}
+              className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left cursor-pointer ${
+                isActive
+                  ? "bg-[#635BFF] text-white shadow-[0_2px_10px_rgba(99,91,255,0.35)] font-semibold"
+                  : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.06]"
+              }`}
+            >
+              <Icon size={18} className="shrink-0" />
+              <span>{profileItem.label}</span>
+            </button>
+          );
+        })()}
+
         {(() => {
           const settingsItem = BOTTOM_NAV_ITEMS.find((i) => i.id === "settings")!;
           const Icon = settingsItem.icon;

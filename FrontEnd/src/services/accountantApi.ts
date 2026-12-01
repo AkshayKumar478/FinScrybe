@@ -2,6 +2,7 @@ import { request } from "./apiClient";
 import type {
   AccountantUser,
   AccountantProfile,
+  CurrentAccountantResponse,
   AccountantInvitation,
   InvitationValidationResponse,
   CreateInvitationPayload,
@@ -68,5 +69,9 @@ export const accountantApi = {
     return request<{ message: string }>("/accountant/logout", {
       method: "POST",
     });
+  },
+
+  getProfile() {
+    return request<CurrentAccountantResponse>("/accountant/me");
   },
 };

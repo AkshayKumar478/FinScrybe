@@ -6,6 +6,7 @@ interface DashboardHeaderProps {
   pageTitle: string;
   profileOpen: boolean;
   onToggleProfile: () => void;
+  onSelectProfile?: () => void;
   onLogout: () => void;
 }
 
@@ -15,6 +16,7 @@ export function DashboardHeader({
   pageTitle,
   profileOpen,
   onToggleProfile,
+  onSelectProfile,
   onLogout,
 }: DashboardHeaderProps) {
   return (
@@ -48,7 +50,7 @@ export function DashboardHeader({
                   <span>Company registrations are available in the platform.</span>
                 </div>
               </div>
-              <button type="button" className="dropdown-action">
+              <button type="button" className="dropdown-action" onClick={onSelectProfile}>
                 <UserCircle2 size={16} />
                 Profile
               </button>

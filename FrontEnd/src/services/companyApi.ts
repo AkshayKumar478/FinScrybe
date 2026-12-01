@@ -1,5 +1,6 @@
 import { request } from "./apiClient";
 
+import type { CompanyProfile } from "../types/company.types";
 import type {
   CompanyRegistrationInput,
   RegistrationStartResponse,
@@ -57,4 +58,8 @@ export const completeRegistration = async (
       body: payload,
     }
   );
+};
+
+export const getMyCompany = async (): Promise<CompanyProfile> => {
+  return request<CompanyProfile>("/companies/me");
 };
