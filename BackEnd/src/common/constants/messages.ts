@@ -9,6 +9,7 @@ export enum CompanyRegistrationMessage {
   REGISTRATION_EMAIL_ALREADY_VERIFIED = "Registration email has already been verified.",
 
   COMPANY_REGISTRATION_TRANSACTION_INCOMPLETE = "Company registration transaction did not complete",
+  REGISTRATION_VERIFICATION_TOKEN_REQUIRED = "Registration verification token is required",
 
   COMPANY_ALREADY_EXISTS = "Company already exists",
   GSTIN_ALREADY_REGISTERED = "GSTIN is already registered",
@@ -21,12 +22,15 @@ export enum CompanyRegistrationMessage {
 
   REGISTRATION_STARTED_MESSAGE="Registration started. Please verify your email using the OTP sent to your email address.",
   REGISTRATION_TOKEN_iNVALID="Invalid registration verification token",
+  VERIFICATION_EMAIL_SUBJECT = "Verify your FinScrybe registration",
+  RESEND_OTP_EMAIL_SUBJECT = "Your new FinScrybe verification OTP",
 
 }
 
 export enum CompanyValidation {
   COMPANY_NAME_REQUIRED = "Company name is required",
   COMPANY_PHONE_REQUIRED = "Company phone is required",
+  COMPANY_ADMIN_PHONE_REQUIRED = "Company admin phone number is required",
   INDUSTRY_REQUIRED="Industry is required",
   COMPANY_VALID_EMAIL = "A valid company email is required",
   GSTIN_REQUIRED = "GSTIN is required",
@@ -80,10 +84,12 @@ export enum SuperAdminMessage {
 export enum CompanyAdminMessage {
   
   COMPANY_ADMIN_FULL_NAME = "Admin full name is required",
+  COMPANY_ADMIN_ID_REQUIRED = "Company admin id is required",
   LOGIN_SUCCESS = "Company admin login successful",
   LOGIN_FAILED = "Company admin login failed",
   INVALID_CREDENTIALS = "Invalid email or password",
   VALID_EMAIL_REQUIRED = "A valid admin email is required",
+  PASSWORD_REQUIRED = "Password is required",
   NOT_FOUND = "Company admin not found",
   COMPANY_ADMIN_EMAIL_ALREADY_REGISTERED = "Company  admin email already registered",
   COMPANY_ADMIN_NOT_LINKED = "Company admin is not linked to a company",
@@ -103,6 +109,14 @@ export enum InvitationMessages{
   ONLY_PENDING_INVITATIONS_CAN_BE_RESENT="Only pending invitations can be resent",
   iNVITATION_NO_LONGER_PENDING="Invitation is no longer pending",
   iNVALID_INVITATION_tOKEN="Invalid invitation token",
+  VALID_EMAIL_REQUIRED = "Please provide a valid email address",
+  DEPARTMENT_REQUIRED = "Department is required",
+  INVALID_INVITATION_ID = "Invalid invitation ID",
+  TOKEN_REQUIRED = "Invitation token is required",
+  FULL_NAME_REQUIRED = "Full name is required",
+  PASSWORD_TOO_SHORT = "Password must be at least 6 characters",
+  PHONE_NUMBER_REQUIRED = "Phone number is required",
+  CANNOT_CANCEL_WITH_STATUS = "Cannot cancel an invitation with status {status}",
  
 }
 
@@ -143,6 +157,11 @@ export enum AccountantMessage {
   ACCOUNTANT_BELONGS_TO_ANOTHER_COMPANY="Accountant belongs to another company ",  
 
   ACCOUNTANT_ALREADY_EXISTS = "An accountant with this email already exists",
+  ACCOUNT_CREATION_FAILED = "Accountant account creation failed",
+  ACCOUNTANT_ID_REQUIRED = "Accountant id is required",
+  FULL_NAME_REQUIRED = "Full name is required",
+  PASSWORD_REQUIRED = "Password is required",
+  PHONE_NUMBER_REQUIRED = "Phone number is required",
   ACCOUNTANT_COMPANY_NOT_LINKED = "Accountant is not linked to a company",
   ACCOUNTANT_EMAIL_ALREADY_EXISTS="Accountant Email Already exists",
   ACCOUNTANT_EMAIL_SUBJECT="Accountant Invitation",
@@ -192,6 +211,9 @@ export enum ValidationMessage {
   
 
   PASSWORD_MISMATCH = "Passwords do not match",
+  TOKEN_REQUIRED = "Token is required",
+  PASSWORD_MIN_LENGTH_8 = "Password must be at least 8 characters",
+  PASSWORD_MAX_LENGTH_128 = "Password must be no more than 128 characters",
 }
 
 
@@ -232,6 +254,25 @@ export enum GeneralMessage {
   ACTOR_HAS_NO_SCOPED_COMPANY="This actor type has no scoped company"
 }
 
+export enum ConfigurationMessage {
+  INVALID_ENVIRONMENT_VARIABLES = "Invalid environment variables",
+}
+
+export enum LoggerMessage {
+  HTTP_REQUEST = "http_request",
+  CONFIGURATION_VALIDATION_FAILED = "configuration_validation_failed",
+  INITIAL_SUPER_ADMIN_SEED_STARTED = "seeding_initial_super_admin",
+  INITIAL_SUPER_ADMIN_SEEDED = "initial_super_admin_seeded",
+  SERVER_STARTED = "server_started",
+  SERVER_START_FAILED = "server_start_failed",
+  DATABASE_CONNECTED = "database_connected",
+  DATABASE_CONNECTION_FAILED = "database_connection_failed",
+  MAIL_SERVER_CONNECTED = "mail_server_connected",
+  MAIL_SERVER_CONNECTION_FAILED = "mail_server_connection_failed",
+  UNHANDLED_REQUEST_ERROR = "unhandled_request_error",
+  PASSWORD_RESET_EMAIL_DELIVERY_FAILED = "password_reset_email_delivery_failed",
+}
+
 
 // BASIC ERROR MESSAGES
 
@@ -257,3 +298,23 @@ export enum AuthorizationMessage {
 
   PERMISSION_DENIED = "You do not have permission for this action",
 }
+
+export enum ForgotPasswordMessages {
+REQUEST_MESSAGE = "If an account matches those details, a password reset link will be sent.",
+RESET_SUCCESS_MESSAGE = "Password has been reset successfully.",
+Too_MANY_PASSWORD_REQUESTS="Too many password recovery requests. Try again later.",
+INVALID_RESET_TOKEN_MESSAGE ="Password reset link is invalid, expired, or already used.",
+RESET_EMAIL_SUBJECT = "Reset your FinScrybe password",
+EMAIL_INVALID = "A valid email address is required",
+TOKEN_INVALID = "Invalid password reset token",
+}
+
+export enum CommonProfileMessages{
+  PROVIDE_AT_LEAST_ONE_FILED = "At least one field must be provided",
+  FULL_NAME_TOO_SHORT = "Full name must contain at least 2 characters",
+  FULL_NAME_TOO_LONG = "Full name must contain no more than 100 characters",
+  INVALID_PHONE_NUMBER = "Phone number must be a valid international number",
+}
+
+
+

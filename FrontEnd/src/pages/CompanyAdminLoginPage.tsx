@@ -203,18 +203,12 @@ export const CompanyAdminLoginPage = () => {
                 >
                   Password
                 </label>
-                <a
-                  href="#forgot"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert(
-                      "Please contact your system administrator to reset your password."
-                    );
-                  }}
+                <Link
+                  to="/forgot-password?actorType=COMPANY_ADMIN"
                   className="text-xs font-medium text-[#635BFF] hover:underline cursor-pointer"
                 >
                   Forgot Password?
-                </a>
+                </Link>
               </div>
               <div className="relative">
                 <input

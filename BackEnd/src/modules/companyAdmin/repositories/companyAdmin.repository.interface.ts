@@ -1,5 +1,5 @@
 
-import { QueryOptions, SaveOptions, Types } from "mongoose";
+import { ClientSession, QueryOptions, SaveOptions, Types } from "mongoose";
 import { ICompanyAdmin } from "../model/model";
 
 
@@ -28,6 +28,7 @@ export interface ICompanyAdminRepository {
     id: string,
     isActive: boolean
   ): Promise<ICompanyAdmin | null>;
+  resetPassword(id: string, password: string, session: ClientSession): Promise<ICompanyAdmin | null>;
   updateById(
     id: string,
     update: Partial<ICompanyAdmin>,

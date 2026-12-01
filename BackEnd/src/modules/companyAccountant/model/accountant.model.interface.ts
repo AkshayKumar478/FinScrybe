@@ -11,6 +11,7 @@ export interface IAccountant extends Document {
   department: string;
 
   profilePhoto?: string;
+  tokenVersion: number;
 
   isActive: boolean;
 

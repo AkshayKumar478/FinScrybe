@@ -10,6 +10,7 @@ export interface ICompanyAdmin extends Document {
 
   phoneNumber: string;
   profilePhoto?: string;
+  tokenVersion: number;
 
   role: CompanyAdminRole;
 
@@ -63,6 +64,11 @@ const companyAdminSchema = new Schema<ICompanyAdmin>(
     profilePhoto: {
       type: String,
       default: "",
+    },
+
+    tokenVersion: {
+      type: Number,
+      default: 0,
     },
 
     role: {

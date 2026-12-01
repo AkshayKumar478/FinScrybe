@@ -10,6 +10,7 @@ import {
 import IAdminController from './admin.controller.Interface'
 import {SuperAdminMessage,JwtMessage} from '../../../common/constants/messages'
 import { jwt } from "zod";
+import { successResponse } from "../../../common/utils/apiResponse";
 class AdminController implements IAdminController {
   constructor(private readonly adminService: IAdminService) { 
 
@@ -32,10 +33,10 @@ class AdminController implements IAdminController {
         refreshTokenCookieOptions
       )
       .status(HttpStatus.OK)
-      .json({
+      .json(successResponse({
         message: response.message,
         user: response.user,
-      });
+      }, response.message));
 
    
   }
@@ -65,9 +66,9 @@ class AdminController implements IAdminController {
         refreshTokenCookieOptions
       )
       .status(HttpStatus.OK)
-      .json({
+      .json(successResponse({
         message: JwtMessage.Token_REFRESHED,
-      });
+      }, JwtMessage.Token_REFRESHED));
 
  }
   async logout(
@@ -79,9 +80,9 @@ class AdminController implements IAdminController {
       .clearCookie("accessToken")
       .clearCookie("refreshToken")
       .status(HttpStatus.OK)
-      .json({
+      .json(successResponse({
         message: SuperAdminMessage.LOGOUT_SUCCESS,
-      });
+      }, SuperAdminMessage.LOGOUT_SUCCESS));
   
 }
 
@@ -95,7 +96,7 @@ class AdminController implements IAdminController {
       }
 
       const user = await this.adminService.getCurrentAdmin(req.user.id);
-      res.status(HttpStatus.OK).json({ user });
+      res.status(HttpStatus.OK).json(successResponse({ user }));
 
   }
 }

@@ -8,6 +8,7 @@ import type { CreateInvitationInput } from "../validators/invitation.validation"
 import { HttpStatus } from "../../../common/constants/httpstatus";
 import { ValidateInvitationParams,ValidateInvitationQuery } from "../validators/invitation.validation";
 import { IInvitationController } from "./invitation.controller.interface";
+import { responseMessage, successResponse } from "../../../common/utils/apiResponse";
   
 class InvitationController implements IInvitationController {
   constructor(private readonly service:IInvitationService){
@@ -27,7 +28,7 @@ const { id, companyId } = user;
     const payload:CreateInvitationInput=req.body
     
   const response= await this.service.createInvitation(payload,companyId,id)
-    res.status(HttpStatus.OK).json(response)
+    res.status(HttpStatus.CREATED).json(successResponse(response, responseMessage(response)))
     
   }
 
@@ -38,10 +39,10 @@ const { id, companyId } = user;
 
   const invitation = await this.service.validateInvitation(
     req.params as ValidateInvitationParams,
-    req.query as ValidateInvitationQuery
+    res.locals.validatedQuery as ValidateInvitationQuery
   );
 
-  res.status(HttpStatus.OK).json(invitation) 
+  res.status(HttpStatus.OK).json(successResponse(invitation));
 };
   resendInvitation = async (req: Request, res: Response): Promise<void> => {
     const user = req.user;
@@ -54,7 +55,7 @@ const { id, companyId } = user;
 
     const response = await this.service.resendInvitation(  req.params.invitationId.toString(),user.companyId);
 
-    res.status(HttpStatus.OK).json(response);
+    res.status(HttpStatus.OK).json(successResponse(response, responseMessage(response)));
   };
 
   cancelInvitation = async (req: Request,res: Response): Promise<void> => {
@@ -69,7 +70,7 @@ const { id, companyId } = user;
       user.companyId
     );
 
-    res.status(HttpStatus.OK).json(response);
+    res.status(HttpStatus.OK).json(successResponse(response, responseMessage(response)));
   };
 
   async listCompanyInvitations(req: Request, res: Response): Promise<void> {
@@ -81,7 +82,7 @@ const { id, companyId } = user;
 
     const invitations = await this.service.listCompanyInvitations(companyId);
 
-    res.status(HttpStatus.OK).json(invitations);
+    res.status(HttpStatus.OK).json(successResponse(invitations));
   }
 }
 

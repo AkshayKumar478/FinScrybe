@@ -1,6 +1,7 @@
 import { Types } from "mongoose";
 import { IPasswordActor } from "../../common/contracts/actorContracts";
 import { IActiveActor } from "../../common/contracts/actorContracts";
+import { ICompanyAdmin } from "../companyAdmin/model/model";
 
 export interface ICompanyScopedActor extends IPasswordActor {
   companyId: Types.ObjectId;
@@ -35,5 +36,5 @@ export interface ICompanyScopedActor extends IPasswordActor {
 
 export interface ICompanyRegistrationResult {
   company: ICompanySummary;
-  companyAdmin: IActiveActor;
+  companyAdmin: ICompanyAdmin;
 }

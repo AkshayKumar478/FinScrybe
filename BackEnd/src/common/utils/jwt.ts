@@ -11,6 +11,7 @@ import {CompanyRegistrationMessage} from '../constants/messages'
 export interface TokenPayload extends JwtPayload {
     id: string;
     actorType: ActorType;
+    tokenVersion?: number;
 }
 export interface RegistrationVerificationPayload {
   registrationId: string;

@@ -3,7 +3,7 @@ import { useAuthStore } from "../../store/authStore";
 import type { ReactNode } from "react";
 
 interface AuthGuardProps {
-  type: "clientUser" | "superAdmin" | "companyAdmin";
+  type: "clientUser" | "superAdmin" | "companyAdmin" | "accountant";
   mode: "protected" | "guest";
   redirectTo: string;
   children: ReactNode;

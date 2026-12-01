@@ -2,7 +2,7 @@ import { Router } from "express";
 import { authMiddleware } from "../../../common/middlewares/auth.middleware";
 import { roleMiddleware } from "../../../common/middlewares/role.middleware";
 import { validateMiddleware } from "../../../common/middlewares/validate.middleware";
-import { ActorType } from "../../../common/types";
+import { ActorType, CompanyAdminRole } from "../../../common/types";
 import { companyRegistrationSchema,verifyRegistrationOtpSchema,completeRegistrationSchema,resendRegistrationOtpSchema,companyIdParamsSchema } from "../validators/company.validation";
 import { companyController } from "../controllers/company.controller";
 
@@ -32,6 +32,13 @@ companyRouter.get(
   authMiddleware,
   roleMiddleware(ActorType.ADMIN),
   companyController.listAll.bind(companyController)
+);
+
+companyRouter.get(
+  "/me",
+  authMiddleware,
+  roleMiddleware(ActorType.COMPANY_ADMIN, CompanyAdminRole.ADMIN),
+  companyController.getCurrentCompany.bind(companyController)
 );
 
 companyRouter.get(

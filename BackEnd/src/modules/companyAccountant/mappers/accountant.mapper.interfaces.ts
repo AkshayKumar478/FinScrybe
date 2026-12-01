@@ -14,6 +14,18 @@ export interface AccountantDto {
   updatedAt: Date;
 }
 
+export interface AccountantProfileResponse {
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  department: string;
+  profilePhoto?: string;
+  lastLogin?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface AccountantAccountResponse {
   id: string;
   email: string;

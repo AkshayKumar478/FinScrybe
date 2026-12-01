@@ -125,16 +125,12 @@ export function SuperAdminLoginPage() {
                   />
                   <span>Remember Me</span>
                 </label>
-                <a 
-                  href="#forgot" 
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert("Forgot password function is locked. Contact server administrators.");
-                  }} 
+                <Link 
+                  to="/forgot-password?actorType=ADMIN" 
                   className="text-[#635BFF] hover:underline font-bold"
                 >
                   Forgot Password?
-                </a>
+                </Link>
               </div>
 
               

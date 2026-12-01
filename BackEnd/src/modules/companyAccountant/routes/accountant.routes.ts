@@ -3,7 +3,7 @@ import { Router } from "express";
 import { accountantController } from "../controllers/accountant.controller";
 
 import { validateMiddleware } from "../../../common/middlewares/validate.middleware";
-import { authMiddleware } from "../../admin/middlewares/adminAuthMiddleware";
+import { authMiddleware } from "../../../common/middlewares/auth.middleware";
 import { roleMiddleware } from "../../../common/middlewares/role.middleware";
 import { ActorType } from "../../../common/types";
 
@@ -13,6 +13,13 @@ import {
 } from "../validators/accountant.validation";
 
 const accountantRouter = Router();
+accountantRouter.get(
+  "/me",
+  authMiddleware,
+  roleMiddleware(ActorType.ACCOUNTANT),
+  accountantController.getProfile.bind(accountantController)
+);
+
 accountantRouter.get(
   "/my-company",
   authMiddleware,

@@ -1,4 +1,4 @@
-import type { AccountantAccountResponse, AccountantLoginResponse } from "../mappers/accountant.mapper.interfaces";
+import type { AccountantAccountResponse, AccountantLoginResponse, AccountantProfileResponse } from "../mappers/accountant.mapper.interfaces";
 import type { AcceptInvitationInput, AccountantLoginInput } from "../validators/accountant.validation";
 import { AccountantDto } from "../mappers/accountant.mapper.interfaces";
 export interface IAccountantService {
@@ -10,4 +10,5 @@ export interface IAccountantService {
     refreshToken: string;
   }>;
    listMyCompany(companyId: string): Promise<AccountantDto[]>;
+  getProfile(accountantId: string): Promise<AccountantProfileResponse>;
 }

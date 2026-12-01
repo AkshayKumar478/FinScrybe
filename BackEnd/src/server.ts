@@ -4,6 +4,8 @@ import { connectDB } from "./config/db";
 import { env } from "./config/env";
 import { verifyMailConnection } from "./config/mail";
 import { adminRepository } from "./modules/admin/repositories/admin.repository";
+import { logger } from "./common/utils/logger";
+import { LoggerMessage } from "./common/constants/messages";
 
 const SUPER_ADMIN_EMAIL = "admin@finscrybe.io";
 const SUPER_ADMIN_PASSWORD = "admin12345";
@@ -15,7 +17,7 @@ const seedSuperAdmin = async () => {
   );
 
   if (!existingSuperAdmin) {
-    console.log("Seeding initial Super Admin...");
+    logger.info(LoggerMessage.INITIAL_SUPER_ADMIN_SEED_STARTED);
     await adminRepository.create({
       fullName: "Super Admin",
       email: SUPER_ADMIN_EMAIL,
@@ -23,7 +25,7 @@ const seedSuperAdmin = async () => {
       phoneNumber: "+1234567890",
       profilePhoto: "",
     });
-    console.log("Super Admin seeded (admin@finscrybe.io / admin12345)");
+    logger.info(LoggerMessage.INITIAL_SUPER_ADMIN_SEEDED);
     return;
   }
 
@@ -43,14 +45,10 @@ const startServer = async () => {
     await verifyMailConnection();
 
     app.listen(env.PORT, () => {
-      console.log(`Server running on port ${env.PORT}`);
+      logger.info(LoggerMessage.SERVER_STARTED, { port: env.PORT });
     });
   } catch (error) {
-    console.error("Failed to start server");
-
-    if (error instanceof Error) {
-      console.error(error.message);
-    }
+    logger.error(LoggerMessage.SERVER_START_FAILED, { error });
 
     process.exit(1);
   }

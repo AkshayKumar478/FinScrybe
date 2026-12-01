@@ -35,6 +35,10 @@ const adminSchema = new Schema<IAdmin>(
       type: String,
       default: "",
     },
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
     lastLogin: {
       type: Date,
     },

@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import { z } from "zod";
+import { ConfigurationMessage, LoggerMessage } from "../common/constants/messages";
 
 dotenv.config();
 
@@ -9,6 +10,7 @@ const envSchema = z.object({
         "production",
         "test",
     ]),
+    LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).optional(),
 
     PORT: z.coerce.number(),
 
@@ -42,9 +44,14 @@ const envSchema = z.object({
 const parsedEnv = envSchema.safeParse(process.env);
 
 if (!parsedEnv.success) {
-    console.error(parsedEnv.error.format());
+    process.stderr.write(`${JSON.stringify({
+        timestamp: new Date().toISOString(),
+        level: "error",
+        message: LoggerMessage.CONFIGURATION_VALIDATION_FAILED,
+        issues: parsedEnv.error.issues.map(({ path, message }) => ({ path, message })),
+    })}\n`);
 
-    throw new Error("Invalid Environment Variables");
+    throw new Error(ConfigurationMessage.INVALID_ENVIRONMENT_VARIABLES);
 }
 
 export const env = parsedEnv.data;

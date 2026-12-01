@@ -16,7 +16,7 @@ import { getExpiry } from "../../../common/utils/otp";
 import { InvitationStatus } from "../../../common/types";
 import { mapInvitation, mapInvitationValidation } from "../mappers/invitation.mapper";
 import { accountantInvitationTemplate } from "../../../common/Templates/accountantInvitationTemplate/accountantInvitation.Template";
-import { companyAdminRepository, CompanyAdminRepository } from "../../companyAdmin/repositories/companyAdmin.repository";
+import { companyAdminRepository } from "../../companyAdmin/repositories/companyAdmin.repository";
 import { ICompanyAdminRepository } from "../../companyAdmin/repositories/companyAdmin.repository.interface";
 import { compareValue } from "../../../common/utils/bcrypt";
 import { UnauthorizedError } from "../../../common/errors/UnauthorizedError";
@@ -169,7 +169,9 @@ class InvitationService implements IInvitationService{
     throw new NotFoundError(InvitationMessages.INVITATION_NOT_FOUND);
   }
 
-  throw new ConflictError(`Cannot cancel an invitation with status ${invitation.status}`);
+  throw new ConflictError(
+    InvitationMessages.CANNOT_CANCEL_WITH_STATUS.replace("{status}", invitation.status)
+  );
 }
 async listCompanyInvitations(companyId: string): Promise<InvitationResponse[]> {
   const invitations = await this.repository.findByCompanyId(companyId);

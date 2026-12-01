@@ -1,6 +1,6 @@
 import { ICompany } from "../model/model.interface";
 import { ICompanySummary } from "../contracts";
-import {CompanyDto,CompanyRegistrationResponse,AuthCompanyResponse,RegistrationStartResponse} from './company.mapper.interface'
+import {CompanyDto,CompanyProfileDto,CompanyRegistrationResponse,AuthCompanyResponse,RegistrationStartResponse} from './company.mapper.interface'
 import {CompanyRegistrationMessage} from '../../../common/constants/messages'
 import {ICompanyRegistrationStaging} from '../model/registrationStaging.model.interface'
 import  {ICompanyRegistrationPayload} from '../contracts'
@@ -18,6 +18,25 @@ export function mapCompany(company: ICompany): CompanyDto {
     companyAdminId: company.companyAdminId?.toString(),
     createdAt: company.createdAt,
     updatedAt: company.updatedAt,
+  };
+}
+
+export function mapCompanyProfile(
+  company: ICompany,
+  companyAdmin: ICompanyAdmin | null
+): CompanyProfileDto {
+  return {
+    ...mapCompany(company),
+    companyAdmin: companyAdmin
+      ? {
+          id: companyAdmin._id.toString(),
+          fullName: companyAdmin.fullName,
+          email: companyAdmin.email,
+          phoneNumber: companyAdmin.phoneNumber,
+          profilePhoto: companyAdmin.profilePhoto,
+          role: companyAdmin.role,
+        }
+      : null,
   };
 }
 export function mapCompanySummary(

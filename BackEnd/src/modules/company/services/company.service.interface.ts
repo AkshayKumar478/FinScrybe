@@ -1,6 +1,6 @@
 import { ActorType } from "../../../common/types";
 
-import { CompanyDto, CompanyRegistrationResponse,RegistrationStartResponse ,RegistrationOtpVerificationResponse} from "../mappers/company.mapper.interface";
+import { CompanyDto, CompanyProfileDto, CompanyRegistrationResponse,RegistrationStartResponse ,RegistrationOtpVerificationResponse} from "../mappers/company.mapper.interface";
 import {RegistrationOtpResendResponse} from '../mappers/company.mapper.interface'
 import { CompanyRegistrationInput } from  "../validators/company.validation";
 
@@ -13,9 +13,9 @@ export interface ICompanyService {
 
 
   listAll(): Promise<CompanyDto[]>;
-  getById(companyId: string): Promise<CompanyDto>;
+  getById(companyId: string): Promise<CompanyProfileDto>;
   getCurrentUsersCompany(
     actorType: ActorType,
     actorId: string
-  ): Promise<CompanyDto>;
+  ): Promise<CompanyProfileDto>;
 }

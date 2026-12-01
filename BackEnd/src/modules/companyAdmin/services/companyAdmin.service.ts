@@ -7,19 +7,29 @@ import {
   generateAccessToken,
   generateRefreshToken,
 } from "../../../common/utils/jwt";
-import {
-  CompanyAdminAuthResponse,
-  mapCompanyAdminLoginResponse,
-} from "../mappers/companyAdmin.mapper";
+import { mapCompanyAdminLoginResponse } from "../mappers/companyAdmin.mapper";
+import { mapCompanyAdminProfile } from "../mappers/companyAdmin.mapper";
+import type { CompanyAdminAuthResponse, CompanyAdminProfileResponse } from "../mappers/companyAdmin.mapper.interface";
 import { CompanyAdminLoginInput } from "../validators/companyAdmin.validation";
 
 import {
   companyAdminRepository,
-  ICompanyAdminRepository,
 } from "../repositories/companyAdmin.repository";
+import { ICompanyAdminRepository } from "../repositories/companyAdmin.repository.interface";
+import { verifyRefreshToken } from "../../../common/utils/jwt";
+import { JwtMessage } from "../../../common/constants/messages";
+import { CompanyAdminMessage } from "../../../common/constants/messages";
+import { NotFoundError } from "../../../common/errors/NotFoundError";
+
+export interface CompanyAdminAuthTokens {
+  accessToken: string;
+  refreshToken: string;
+}
 
 export interface ICompanyAdminService {
   login(payload: CompanyAdminLoginInput): Promise<CompanyAdminAuthResponse>;
+  refreshToken(refreshToken: string): Promise<CompanyAdminAuthTokens>;
+  getProfile(adminId: string): Promise<CompanyAdminProfileResponse>;
 }
 
 class CompanyAdminService implements ICompanyAdminService {
@@ -33,16 +43,17 @@ class CompanyAdminService implements ICompanyAdminService {
     const passwordMatches = await compareValue(payload.password, passwordHash);
 
     if (!admin || !passwordMatches) {
-      throw new UnauthorizedError("Invalid email or password");
+      throw new UnauthorizedError(CompanyAdminMessage.INVALID_CREDENTIALS);
     }
 
     if (!admin.isActive) {
-      throw new ForbiddenError("This company admin account is inactive");
+      throw new ForbiddenError(CompanyAdminMessage.ACCOUNT_INACTIVE);
     }
 
     const tokenPayload = {
       id: admin._id.toString(),
       actorType: ActorType.COMPANY_ADMIN,
+      tokenVersion: admin.tokenVersion ?? 0,
     };
 
     void this.repository.updateLastLogin(admin._id.toString(), new Date());
@@ -52,6 +63,45 @@ class CompanyAdminService implements ICompanyAdminService {
       refreshToken: generateRefreshToken(tokenPayload),
       user: admin,
     });
+  }
+
+  async refreshToken(refreshToken: string): Promise<CompanyAdminAuthTokens> {
+    const payload = verifyRefreshToken(refreshToken);
+
+    if (payload.actorType !== ActorType.COMPANY_ADMIN) {
+      throw new UnauthorizedError(JwtMessage.INVALID_REFRESH_TOKEN);
+    }
+
+    const admin = await this.repository.findById(payload.id);
+
+    if (
+      !admin ||
+      !admin.isActive ||
+      (payload.tokenVersion ?? 0) !== (admin.tokenVersion ?? 0)
+    ) {
+      throw new UnauthorizedError(JwtMessage.INVALID_REFRESH_TOKEN);
+    }
+
+    const tokenPayload = {
+      id: admin._id.toString(),
+      actorType: ActorType.COMPANY_ADMIN,
+      tokenVersion: admin.tokenVersion ?? 0,
+    };
+
+    return {
+      accessToken: generateAccessToken(tokenPayload),
+      refreshToken: generateRefreshToken(tokenPayload),
+    };
+  }
+
+  async getProfile(adminId: string): Promise<CompanyAdminProfileResponse> {
+    const admin = await this.repository.findById(adminId);
+
+    if (!admin) {
+      throw new NotFoundError(CompanyAdminMessage.NOT_FOUND);
+    }
+
+    return mapCompanyAdminProfile(admin);
   }
 
 }

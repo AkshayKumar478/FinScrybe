@@ -18,6 +18,7 @@ import { useAuthStore } from "../store/authStore";
 import { companyAdminApi } from "../services/companyAdminApi";
 import { CompanyAdminSidebar } from "../components/organisms/companyAdmin/CompanyAdminSidebar";
 import { CompanyAdminHeader } from "../components/organisms/companyAdmin/CompanyAdminHeader";
+import { AccountantsManager } from "../components/organisms/companyAdmin/AccountantsManager";
 import type { CompanyAdminNavItemId } from "../types/companyAdminNavigation";
 
 const NAV_ITEM_DETAILS: Record<
@@ -119,35 +120,42 @@ export const CompanyAdminDashboard = () => {
         />
 
         
-        <main className="flex-1 flex items-center justify-center p-6 sm:p-10">
-          <div className="w-full max-w-xl bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.05)] p-8 sm:p-12 text-center">
-            
-            <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-[#635BFF] flex items-center justify-center mx-auto mb-5 shadow-sm">
-              <CurrentIcon size={28} className="stroke-[2.2]" />
+        {/* Main Content Area */}
+        {activeItem === "accountants" ? (
+          <main className="flex-1 p-4 sm:p-8 lg:p-10 overflow-y-auto">
+            <AccountantsManager />
+          </main>
+        ) : (
+          <main className="flex-1 flex items-center justify-center p-6 sm:p-10">
+            <div className="w-full max-w-xl bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.05)] p-8 sm:p-12 text-center">
+              
+              <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-[#635BFF] flex items-center justify-center mx-auto mb-5 shadow-sm">
+                <CurrentIcon size={28} className="stroke-[2.2]" />
+              </div>
+
+              
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                Welcome to {currentNav.label}
+              </h1>
+
+              
+              <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed mb-6">
+                {currentNav.description}
+              </p>
+
+              
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/60 text-xs font-medium text-slate-600">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>
+                  Enterprise Portal &bull;{" "}
+                  <strong className="text-slate-800">
+                    {companyAdmin?.fullName || "Company Administrator"}
+                  </strong>
+                </span>
+              </div>
             </div>
-
-            
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Welcome to {currentNav.label}
-            </h1>
-
-            
-            <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed mb-6">
-              {currentNav.description}
-            </p>
-
-            
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/60 text-xs font-medium text-slate-600">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>
-                Enterprise Portal &bull;{" "}
-                <strong className="text-slate-800">
-                  {companyAdmin?.fullName || "Company Administrator"}
-                </strong>
-              </span>
-            </div>
-          </div>
-        </main>
+          </main>
+        )}
       </div>
     </div>
   );

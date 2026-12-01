@@ -3,8 +3,8 @@ import { IAdminRepository} from "../repositories/admin.repository.interface";
 import { UnauthorizedError } from "../../../common/errors/UnauthorizedError";
 import { compareValue, hashValue } from "../../../common/utils/bcrypt";
 import { SuperAdminLoginInput } from "../validators/admin.validation";
-import {  mapAdminAuthUser } from "../mappers/admin.mapper";
-import {IAdminAuthResponse, IAdminAuthUser} from "../mappers/admin.mappers.interfaces"
+import { mapAdminProfile } from "../mappers/admin.mapper";
+import {IAdminAuthResponse, IAdminProfileDto} from "../mappers/admin.mappers.interfaces"
 import { IPasswordActor } from "../../../common/contracts/actorContracts";
 import { generateAccessToken,generateRefreshToken } from "../../../common/utils/jwt";
 import { ActorType } from "../../../common/types";
@@ -31,7 +31,7 @@ private buildAuthResponse({
  
 
   }): IAdminAuthResponse {
-    const tokens = this.generateTokens(user._id.toString());
+    const tokens = this.generateTokens(user._id.toString(), user.tokenVersion ?? 0);
 
     return mapAdminLoginResponse({
       message,
@@ -42,8 +42,9 @@ private buildAuthResponse({
   }
  private generateTokens(
     id: string,
+    tokenVersion = 0,
   ): AuthTokens {
-    const payload = { id, actorType:ActorType.ADMIN };
+    const payload = { id, actorType:ActorType.ADMIN, tokenVersion };
 
     return {
       accessToken: generateAccessToken(payload),
@@ -89,23 +90,27 @@ private buildAuthResponse({
   async refreshToken(refreshToken: string): Promise<AuthTokens> {
   const payload = verifyRefreshToken(refreshToken);
 
-  const admin = await this.repository.findById(payload.id);
-
-  if (!admin) {
+  if (payload.actorType !== ActorType.ADMIN) {
     throw new UnauthorizedError(JwtMessage.INVALID_REFRESH_TOKEN);
   }
 
-  return this.generateTokens(admin._id.toString());
+  const admin = await this.repository.findById(payload.id);
+
+  if (!admin || (payload.tokenVersion ?? 0) !== (admin.tokenVersion ?? 0)) {
+    throw new UnauthorizedError(JwtMessage.INVALID_REFRESH_TOKEN);
+  }
+
+  return this.generateTokens(admin._id.toString(), admin.tokenVersion ?? 0);
 }
 
-  async getCurrentAdmin(adminId: string): Promise<IAdminAuthUser> {
+  async getCurrentAdmin(adminId: string): Promise<IAdminProfileDto> {
     const admin = await this.repository.findById(adminId);
 
     if (!admin) {
       throw new UnauthorizedError(SuperAdminMessage.AUTHENTICATED_USER_NOT_FOUND);
     }
 
-    return mapAdminAuthUser(admin);
+    return mapAdminProfile(admin);
   }
   
 

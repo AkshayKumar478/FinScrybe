@@ -1,11 +1,11 @@
-import { QueryOptions, SaveOptions, Types } from "mongoose";
+import { ClientSession, QueryOptions, SaveOptions, Types } from "mongoose";
 
 import { BaseRepository } from "../../../common/base/base.repository";
 import { CompanyAdmin, ICompanyAdmin } from "../model/model";
 import {ICompanyAdminRepository} from './companyAdmin.repository.interface'
 
 
-export class CompanyAdminRepository
+ class CompanyAdminRepository
   extends BaseRepository<ICompanyAdmin>
   implements ICompanyAdminRepository
 {
@@ -52,7 +52,18 @@ export class CompanyAdminRepository
   ): Promise<ICompanyAdmin | null> {
     return this.updateById(id, { isActive });
   }
+
+  async resetPassword(
+    id: string,
+    password: string,
+    session: ClientSession
+  ): Promise<ICompanyAdmin | null> {
+    return CompanyAdmin.findByIdAndUpdate(
+      id,
+      { $set: { password }, $inc: { tokenVersion: 1 } },
+      { new: true, session }
+    );
+  }
 }
 
-export const companyAdminRepository =
-  new CompanyAdminRepository();
+export const companyAdminRepository = new CompanyAdminRepository();

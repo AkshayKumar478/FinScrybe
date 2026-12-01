@@ -1,12 +1,11 @@
-import { ICompanyAdmin } from "../model/model";
-import { CompanyAdminRole } from "../../../common/types";
-
-export interface CompanyAdminAccountResponse {
-  id: string;
-  email: string;
-  fullName: string;
-  role: CompanyAdminRole;
-}
+import type { ICompanyAdmin } from "../model/model";
+import type { CompanyAdminRole } from "../../../common/types";
+import type {
+  CompanyAdminAccountResponse,
+  CompanyAdminAuthResponse,
+  CompanyAdminProfileResponse,
+} from "./companyAdmin.mapper.interface";
+import { CompanyAdminMessage } from "../../../common/constants/messages";
 
 export function mapCompanyAdminAccount(account: {
   _id: { toString(): string };
@@ -22,11 +21,17 @@ export function mapCompanyAdminAccount(account: {
   };
 }
 
-export interface CompanyAdminAuthResponse {
-  message: string;
-  accessToken: string;
-  refreshToken: string;
-  user: CompanyAdminAccountResponse;
+export function mapCompanyAdminProfile(
+  admin: ICompanyAdmin
+): CompanyAdminProfileResponse {
+  return {
+    ...mapCompanyAdminAccount(admin),
+    phoneNumber: admin.phoneNumber,
+    profilePhoto: admin.profilePhoto,
+    lastLogin: admin.lastLogin,
+    createdAt: admin.createdAt,
+    updatedAt: admin.updatedAt,
+  };
 }
 
 export const mapCompanyAdminLoginResponse = (params: {
@@ -34,7 +39,7 @@ export const mapCompanyAdminLoginResponse = (params: {
   refreshToken: string;
   user: ICompanyAdmin;
 }): CompanyAdminAuthResponse => ({
-  message: "Company admin login successful",
+  message: CompanyAdminMessage.LOGIN_SUCCESS,
   accessToken: params.accessToken,
   refreshToken: params.refreshToken,
   user: mapCompanyAdminAccount(params.user),

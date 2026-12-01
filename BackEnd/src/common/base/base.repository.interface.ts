@@ -55,7 +55,7 @@ export interface IBaseRepository<
   ): Promise<unknown>;
 
   deleteById(
-    id: string,
+    id: string, 
     options?: QueryOptions<TDocument>
   ): Promise<TDocument | null>;
 

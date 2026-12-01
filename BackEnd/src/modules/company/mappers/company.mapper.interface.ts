@@ -1,3 +1,5 @@
+import type { CompanyAdminRole } from "../../../common/types";
+
 export interface CompanyDto {
   id: string;
   companyName: string;
@@ -8,6 +10,19 @@ export interface CompanyDto {
   companyAdminId?: string;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface CompanyAdminSummaryDto {
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  profilePhoto?: string;
+  role: CompanyAdminRole;
+}
+
+export interface CompanyProfileDto extends CompanyDto {
+  companyAdmin: CompanyAdminSummaryDto | null;
 }
 
 export interface RegistrationOtpResendResponse {

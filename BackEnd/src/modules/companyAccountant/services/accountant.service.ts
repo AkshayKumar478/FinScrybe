@@ -21,13 +21,14 @@ import { accountantRepository } from "../repositories/accountant.repository";
 import type { IInvitationRepository } from "../../companyAccountantInvitation/repositories/invitation.repository.interface";
 import { invitationRepository } from "../../companyAccountantInvitation/repositories/invitation.repository";
 
-import { mapAccountantAccount } from "../mappers/accountant.mapper";
+import { mapAccountantAccount, mapCurrentAccountantProfile } from "../mappers/accountant.mapper";
 import { AccountantDto } from "../mappers/accountant.mapper.interfaces";
 import { mapAccountantProfiles } from "../mappers/accountant.mapper";
 
 import type {
   AccountantAccountResponse,
   AccountantLoginServiceResponse,
+  AccountantProfileResponse,
 } from "../mappers/accountant.mapper.interfaces";
 
 import type {
@@ -36,6 +37,7 @@ import type {
 } from "../validators/accountant.validation";
 
 import type { IAccountantService } from "./accountant.service.interface";
+import { NotFoundError } from "../../../common/errors/NotFoundError";
 
 class AccountantService implements IAccountantService {
   constructor(
@@ -119,7 +121,7 @@ class AccountantService implements IAccountantService {
       .finally(() => session.endSession());
 
     if (!createdAccountant) {
-      throw new ConflictError("Accountant account creation failed");
+      throw new ConflictError(AccountantMessage.ACCOUNT_CREATION_FAILED);
     }
 
     return mapAccountantAccount(createdAccountant);
@@ -134,7 +136,7 @@ class AccountantService implements IAccountantService {
       await this.accountantRepo.findByEmailWithPassword(email);
 
     if (!accountant) {
-      throw new UnauthorizedError("Invalid email or password");
+      throw new UnauthorizedError(AccountantMessage.INVALID_CREDENTIALS);
     }
 
     const isPasswordValid = await compareValue(
@@ -143,16 +145,17 @@ class AccountantService implements IAccountantService {
     );
 
     if (!isPasswordValid) {
-      throw new UnauthorizedError("Invalid email or password");
+      throw new UnauthorizedError(AccountantMessage.INVALID_CREDENTIALS);
     }
 
     if (!accountant.isActive) {
-      throw new UnauthorizedError("Your account is inactive");
+      throw new UnauthorizedError(AccountantMessage.ACCOUNT_INACTIVE);
     }
 
     const tokenPayload = {
       id: accountant._id.toString(),
       actorType: ActorType.ACCOUNTANT,
+      tokenVersion: accountant.tokenVersion ?? 0,
     };
 
     const accessToken = generateAccessToken(tokenPayload);
@@ -168,11 +171,25 @@ class AccountantService implements IAccountantService {
       accessToken,
       refreshToken,
     };
-  }
+
+    }
+
   async listMyCompany(companyId: string): Promise<AccountantDto[]> {
   const accountants = await this.accountantRepo.findByCompanyId(companyId);
   return mapAccountantProfiles(accountants);
 }
+
+  async getProfile(accountantId: string): Promise<AccountantProfileResponse> {
+    const accountant = await this.accountantRepo.findById(accountantId);
+
+    if (!accountant) {
+      throw new NotFoundError(AccountantMessage.NOT_FOUND);
+    }
+
+    return mapCurrentAccountantProfile(accountant);
+  }
+
+
 
 }
 

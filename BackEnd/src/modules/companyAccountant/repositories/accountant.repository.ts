@@ -1,4 +1,4 @@
-import { QueryOptions, SaveOptions, Types } from "mongoose";
+import { ClientSession, Types } from "mongoose";
 
 import { BaseRepository } from "../../../common/base/base.repository";
 import {
@@ -8,7 +8,7 @@ import { IAccountant } from "../model/accountant.model.interface";
 import { IAccountantRepository } from "./accountant.repository.interface";
 
 
-export class AccountantRepository
+export class AccountantRepository 
   extends BaseRepository<IAccountant>
   implements IAccountantRepository
 {
@@ -49,6 +49,19 @@ export class AccountantRepository
   ): Promise<IAccountant | null> {
     return this.updateById(id, { isActive });
   }
+
+  async resetPassword(
+    id: string,
+    password: string,
+    session: ClientSession
+  ): Promise<IAccountant | null> {
+    return Accountant.findByIdAndUpdate(
+      id,
+      { $set: { password }, $inc: { tokenVersion: 1 } },
+      { new: true, session }
+    );
+  }
+ 
 }
 
 export const accountantRepository = new AccountantRepository();

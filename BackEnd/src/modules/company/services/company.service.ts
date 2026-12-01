@@ -3,8 +3,8 @@ import { ForbiddenError } from "../../../common/errors/ForbiddenError";
 import { NotFoundError } from "../../../common/errors/NotFoundError";
 import { companyRepository,} from "../repositories/company.repository";
 import { ICompanyRepository} from "../repositories/company,repository.interface";
-import { mapCompanies, mapCompany,mapCompanyRegistrationResponse, mapRegistrationStartResponse,mapStagingToRegistrationPayload } from "../mappers/company.mapper";
-import { CompanyDto,RegistrationOtpResendResponse} from "../mappers/company.mapper.interface";
+import { mapCompanies, mapCompany, mapCompanyProfile, mapCompanyRegistrationResponse, mapRegistrationStartResponse,mapStagingToRegistrationPayload } from "../mappers/company.mapper";
+import { CompanyDto, CompanyProfileDto, RegistrationOtpResendResponse} from "../mappers/company.mapper.interface";
 import { ICompany } from "../model/model.interface";
 import { ICompanyAdmin } from "../../companyAdmin/model/model";
 import { ICompanyRegistrationPayload, ICompanyRegistrationResult } from "../contracts";
@@ -140,7 +140,7 @@ class CompanyService implements ICompanyService {
         expiresAt,
     
     })
-    await this.emailService.sendEmail(payload.adminEmail,"Verify your FinScrybe registration",otpTemplate(payload.adminFullName,otp,OtpValues.expiresInMinutes))
+    await this.emailService.sendEmail(payload.adminEmail,CompanyRegistrationMessage.VERIFICATION_EMAIL_SUBJECT,otpTemplate(payload.adminFullName,otp,OtpValues.expiresInMinutes))
       return mapRegistrationStartResponse(staging._id.toString(),CompanyRegistrationMessage.REGISTRATION_STARTED_MESSAGE)
 
   }
@@ -168,7 +168,7 @@ class CompanyService implements ICompanyService {
       }
      })
 
-     await this.emailService.sendEmail(staging.adminEmail,"Your new FinScrybe verification OTP", otpResendTemplate(otp,OtpValues.expiresInMinutes))
+     await this.emailService.sendEmail(staging.adminEmail,CompanyRegistrationMessage.RESEND_OTP_EMAIL_SUBJECT, otpResendTemplate(otp,OtpValues.expiresInMinutes))
    return {
      message:OtpVerificationMessage.OTP_RESENT_MESSAGE
    }
@@ -241,27 +241,37 @@ class CompanyService implements ICompanyService {
   }
   
 
-  async getById(companyId: string): Promise<CompanyDto> {
+  async getById(companyId: string): Promise<CompanyProfileDto> {
     const company = await this.repository.findById(companyId);
 
     if (!company) {
       throw new NotFoundError(CompanyRegistrationMessage.COMPANY_NOT_FOUND);
     }
 
-    return mapCompany(company);
+    return this.mapCompanyProfileWithAdmin(company);
   }
 
   async getCurrentUsersCompany(
     actorType: ActorType,
     actorId: string
-  ): Promise<CompanyDto> {
+  ): Promise<CompanyProfileDto> {
     const company = await this.resolveCompanyForActor(actorType, actorId);
 
     if (!company) {
       throw new NotFoundError(CompanyRegistrationMessage.COMPANY_NOT_FOUND);
     }
 
-    return mapCompany(company);
+    return this.mapCompanyProfileWithAdmin(company);
+  }
+
+  private async mapCompanyProfileWithAdmin(
+    company: ICompany
+  ): Promise<CompanyProfileDto> {
+    const companyAdmin = company.companyAdminId
+      ? await this.companyAdminRepo.findById(company.companyAdminId.toString())
+      : await this.companyAdminRepo.findPrimaryByCompanyId(company._id);
+
+    return mapCompanyProfile(company, companyAdmin);
   }
 
   private async resolveCompanyForActor(

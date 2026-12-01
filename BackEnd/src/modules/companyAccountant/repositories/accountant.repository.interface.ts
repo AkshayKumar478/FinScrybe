@@ -1,4 +1,4 @@
-import { QueryOptions, SaveOptions, Types } from "mongoose";
+import { ClientSession, QueryOptions, SaveOptions, Types } from "mongoose";
 
 import { IAccountant } from "../model/accountant.model.interface";
 import type { IBaseRepository } from "../../../common/base/base.repository.interface";
@@ -27,9 +27,11 @@ export interface IAccountantRepository extends IBaseRepository<IAccountant>{
     id: string,
     isActive: boolean
   ): Promise<IAccountant | null>;
+  resetPassword(id: string, password: string, session: ClientSession): Promise<IAccountant | null>;
   updateById(
     id: string,
     update: Partial<IAccountant>,
     options?: QueryOptions<IAccountant>
   ): Promise<IAccountant | null>;
+ 
 }

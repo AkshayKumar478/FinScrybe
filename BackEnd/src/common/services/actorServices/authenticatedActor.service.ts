@@ -92,6 +92,7 @@ export class AuthenticatedActorService
       fullName: actor.fullName,
       companyId,
       companyAdminRole,
+      tokenVersion: actor.tokenVersion ?? 0,
     };
   }
 }

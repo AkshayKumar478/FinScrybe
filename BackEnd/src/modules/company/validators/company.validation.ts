@@ -22,7 +22,7 @@ export const companyRegistrationSchema = z.object({
   adminFullName: z
     .string()
     .trim()
-    .min(1, CompanyAdminMessage.COMPANY_ADMIN_FULL_NAME),
+    .min(1, CompanyValidation.COMPANY_ADMIN_PHONE_REQUIRED),
   adminEmail: z
     .string()
     .email(CompanyAdminMessage.VALID_EMAIL_REQUIRED)
@@ -60,7 +60,7 @@ export const companyIdParamsSchema = z.object({
 export const completeRegistrationSchema = z.object({
   verificationToken: z
     .string()
-    .min(1, "Registration verification token is required"),
+    .min(1, CompanyRegistrationMessage.REGISTRATION_VERIFICATION_TOKEN_REQUIRED),
 });
 
 export type CompleteRegistrationInput = z.infer<

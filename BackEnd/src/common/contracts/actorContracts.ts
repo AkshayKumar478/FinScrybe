@@ -8,6 +8,7 @@ export interface IActiveActor {
   phoneNumber: string;
   profilePhoto?: string;
   isActive?: boolean;
+  tokenVersion?: number;
 }
 
 export interface IPasswordActor extends IActiveActor {
@@ -20,4 +21,5 @@ export interface AuthenticatedActorContext {
   fullName: string;
   companyId?: string;
   companyAdminRole?: CompanyAdminRole;
+  tokenVersion?: number;
 }
